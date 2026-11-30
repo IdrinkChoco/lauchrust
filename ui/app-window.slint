@@ -1,34 +1,23 @@
 import { Button } from "std-widgets.slint";
 
+
 export component AppWindow inherits Window {
+
     title: "HandyDock";
-    width: 400px;
-    height: 250px;
 
-    in property <string> app1;
-    in property <string> app2;
-    in property <string> app3;
+    in property <[string]> apps;
 
-    callback app1_clicked();
-    callback app2_clicked();
-    callback app3_clicked();
+    callback app_clicked(int);
 
-    VerticalLayout {
+    HorizontalLayout {
 
-        Button {
-            text: root.app1;
-            clicked => { root.app1_clicked(); }
+        for app[index] in root.apps : Button {
+
+            text: app;
+
+            clicked => {
+                root.app_clicked(index);
+            }
         }
-
-        Button {
-            text: root.app2;
-            clicked => { root.app2_clicked(); }
-        }
-
-        Button {
-            text: root.app3;
-            clicked => { root.app3_clicked(); }
-        }
-
     }
 }
